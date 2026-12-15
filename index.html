@@ -200,7 +200,7 @@ footer a:hover{color:var(--ink)}
 .seg i.on{background:var(--g);box-shadow:0 0 6px var(--g)}
 .seg.full i{background:linear-gradient(90deg,var(--g),var(--a));box-shadow:0 0 8px var(--g)}
 
-/* ---------- EGG 3: HIDDEN NODE 06 (desktop void) ---------- */
+/* ---------- EGG 3: HIDDEN NODE 06 ---------- */
 #ghost{position:absolute;left:-1250px;top:-720px;width:320px;padding:14px 16px;border:1px dashed var(--g);
   border-radius:8px;background:rgba(5,11,18,.92);color:var(--body);font-family:"IBM Plex Mono",monospace;
   font-size:11.5px;line-height:1.55;opacity:0;pointer-events:none;transform:translateY(8px);
@@ -390,9 +390,9 @@ nav button:hover{color:var(--ink)}
             <span class="pill">Live</span><span class="arrow" aria-hidden="true">→</span>
             <strong>ThermoScanner</strong><p>Dynamic scanning and market telemetry — thermomites.com.</p>
           </a>
-          <a class="item research" href="#" target="_blank" rel="noopener noreferrer">
-            <span class="pill">Playbook</span><span class="arrow" aria-hidden="true">→</span>
-            <strong>How to Earn With AI While Building Something That Actually Matters</strong>
+          <a class="item research" href="https://makingaiagents101.com/" target="_blank" rel="noopener noreferrer">
+            <span class="pill">E-book</span><span class="arrow" aria-hidden="true">→</span>
+            <strong>Making AI Agents 101</strong><p>Build your first stateful agent from scratch in Python — clean loops, no wrappers.</p>
           </a>
         </div>
         <a class="cta wide" href="https://bapxai.com/voidchis.html" target="_blank" rel="noopener noreferrer">View live demos →</a>
@@ -588,7 +588,6 @@ nav button:hover{color:var(--ink)}
 
   /* ================= EASTER EGGS ================= */
 
-  /* --- shared toast --- */
   var toast=document.getElementById("toast"),toastTxt=document.getElementById("toastTxt"),toastSub=document.getElementById("toastSub");
   var toastT;
   function showToast(txt,sub,ms){
@@ -650,15 +649,13 @@ nav button:hover{color:var(--ink)}
   });
 
   /* --- EGG 3: drag into the void --- */
-  var ghost=document.getElementById("ghost"),voidT;
+  var ghost=document.getElementById("ghost");
   function checkVoid(){
     if(!wide())return;
-    /* page-space coordinates of the viewport's top-left vs. the hub */
     var leftWorld=W/2-(vp.clientWidth/2-x);
     var topWorld=H/2-(vp.clientHeight/2-y);
     var far=leftWorld< -1250 && topWorld< -720;
-    if(far){ghost.classList.add("on");}
-    else{ghost.classList.remove("on");}
+    ghost.classList.toggle("on",far);
   }
 
   /* --- EGG 4: portrait wink (3 taps) --- */
@@ -687,9 +684,10 @@ nav button:hover{color:var(--ink)}
   }
   function closeTerm(){term.classList.remove("open");term.setAttribute("aria-hidden","true");}
   var cmd={
-    help:function(){termLine('commands: <span class="c">whoami</span> · <span class="c">projects</span> · <span class="c">papers</span> · <span class="c">contact</span> · <span class="c">konami</span> · <span class="c">clear</span> · <span class="c">exit</span>');},
+    help:function(){termLine('commands: <span class="c">whoami</span> · <span class="c">projects</span> · <span class="c">papers</span> · <span class="c">book</span> · <span class="c">contact</span> · <span class="c">konami</span> · <span class="c">clear</span> · <span class="c">exit</span>');},
     whoami:function(){termLine('nile green — ai systems architect / founder, permamind ai research');},
-    projects:function(){termLine('01 · peramind ai / voidchis — <span class="g">bapxai.com/voidchis.html</span><br>02 · thermoscanner — <span class="g">thermomites.com</span><br>03 · playbook — available on request');},
+    projects:function(){termLine('01 · permamind ai / voidchis — <span class="g">bapxai.com/voidchis.html</span><br>02 · thermoscanner — <span class="g">thermomites.com</span><br>03 · e-book: making ai agents 101 — <span class="g">makingaiagents101.com</span>');},
+    book:function(){termLine('making ai agents 101 — build your first stateful agent from scratch in python<br><span class="g">→ makingaiagents101.com</span> · $6.99 pdf');},
     papers:function(){termLine('• thermodynamic continual learning in persistent ai agents<br>• process over substrate: why permamind agents satisfy…<br>• thermodynamic cognition index (tci)<br><span class="c">→ zenodo.org — search "Nile Green"</span>');},
     contact:function(){termLine('mail: <span class="g">nile@nilegreen.dev</span><br>github: <span class="g">github.com/nile-green-ai</span><br>x: <span class="g">@PermaMind</span>');},
     konami:function(){termLine('hint: <span class="g">↑ ↑ ↓ ↓ ← → ← → B A</span> — or tap the badge five times.');},
@@ -710,7 +708,6 @@ nav button:hover{color:var(--ink)}
     if(e.key==="~"&&!inField){e.preventDefault();term.classList.contains("open")?closeTerm():openTerm();}
     if(e.key==="Escape"&&term.classList.contains("open"))closeTerm();
   });
-  /* 5 taps on the brand badge opens the console */
   var badge=document.querySelector(".brand span"),badgeTaps=[];
   badge.addEventListener("click",function(){
     var now=Date.now();badgeTaps.push(now);badgeTaps=badgeTaps.filter(function(t){return now-t<2000});
