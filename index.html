@@ -99,10 +99,27 @@ a.item:hover{border-color:var(--ac);transform:translateX(3px)}
 .pill{flex:none;font:500 11.5px "IBM Plex Mono",monospace;padding:2px 9px;border-radius:99px;border:1px solid var(--ac);color:var(--ac);white-space:nowrap}
 .live .pill::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:6px;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
+
+/* ---------- PROJECT WITH THUMBNAIL (THERMOSCANNER) ---------- */
+.thumb-project{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}
+.thumb-project .thumb{width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid color-mix(in srgb,var(--g) 50%,var(--edge));box-shadow:0 6px 18px rgba(0,0,0,.25);display:block;background:#0a1420}
+.thumb-project .t{flex-direction:column;align-items:flex-start;gap:6px}
+
 .book{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;--ac:var(--a)}
-.cover{position:relative;width:76px;aspect-ratio:3/4;border-radius:6px;padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#1b2a3a,#0a1420 70%);border:1px solid #f0b341;box-shadow:0 8px 20px rgba(0,0,0,.35);color:#f0b341;font:700 15px/1 "Saira Condensed",sans-serif}
+.cover{position:relative;width:76px;aspect-ratio:3/4;border-radius:6px;padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#1b2a3a,#0a1420 70%);border:1px solid #f0b341;box-shadow:0 8px 20px rgba(0,0,0,.35);color:#f0b341;font:700 15px/1 "Saira Condensed",sans-serif;overflow:hidden}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px}.cover i{display:block;height:3px;background:#f0b341;border-radius:2px;width:60%}
 .cover em{font:500 8px "IBM Plex Mono",monospace;font-style:normal;color:#d3e2ee}
+
+/* ---------- ABOUT ME WITH PROFILE IMAGE ---------- */
+#about{isolation:isolate}
+#about .about-grid{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:start}
+#about .about-portrait{width:140px;height:140px;object-fit:cover;object-position:center 20%;border-radius:14px;border:2px solid color-mix(in srgb,var(--b) 65%,var(--edge));box-shadow:0 10px 28px color-mix(in srgb,var(--b) 25%,transparent);display:block;background:#0a1420}
+#about .about-badge{display:inline-block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--b);border:1px solid color-mix(in srgb,var(--b) 45%,transparent);background:color-mix(in srgb,var(--b) 12%,transparent);border-radius:99px;padding:2px 9px;margin-bottom:8px}
+#about .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 16px}
+#about .about-stats div{border:1px solid var(--edge);border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+#about .about-stats b{display:block;font:700 20px/1 "Saira Condensed",sans-serif;color:var(--ink)}
+#about .about-stats span{display:block;margin-top:2px;font:10px "IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase}
+
 .about p{margin:0 0 14px;font-size:16px}
 .charge{height:8px;border-radius:99px;background:var(--edge);overflow:hidden;margin:6px 0 18px}
 .charge i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g),var(--a));animation:ch 3.6s ease-in-out infinite alternate}
@@ -134,6 +151,10 @@ footer em{color:var(--g);font-style:normal}
   .orb{order:-1;width:170px;margin:0}
   .stats{grid-template-columns:repeat(2,1fr)}
   .card{width:auto;margin-left:46px!important;padding:22px}
+  .thumb-project{grid-template-columns:72px 1fr;gap:12px}
+  .thumb-project .thumb{width:72px;height:72px}
+  #about .about-grid{grid-template-columns:1fr}
+  #about .about-portrait{width:120px;height:120px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -162,12 +183,14 @@ footer em{color:var(--g);font-style:normal}
         <a class="btn" href="mailto:nile@nilegreen.dev">Get in touch</a>
       </div>
     </div>
-    <div class="orb" id="orb" role="img" aria-label="Nile Green monogram inside orbiting rings">
+    <div class="orb" id="orb" role="img" aria-label="Nile Green portrait inside orbiting rings">
       <svg viewBox="0 0 300 300" aria-hidden="true">
         <circle class="r" cx="150" cy="150" r="146"/><circle class="r" cx="150" cy="150" r="112" stroke-dasharray="3 7"/>
         <g class="spin"><circle cx="150" cy="4" r="6" fill="var(--g)"/><circle cx="296" cy="150" r="4" fill="var(--b)"/></g>
         <g class="spin rev"><circle cx="38" cy="150" r="5" fill="var(--a)"/><circle cx="150" cy="262" r="4" fill="var(--c)"/></g>
-        <circle class="core" cx="150" cy="150" r="82"/><text x="150" y="176" text-anchor="middle">NG</text><clipPath id="pc"><circle cx="150" cy="150" r="80"/></clipPath><image href="copy_34D6970D-F176-4E30-8DCB-59692F3D1EDB.jpeg" x="70" y="70" width="160" height="160" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>
+        <circle class="core" cx="150" cy="150" r="82"/>
+        <clipPath id="pc"><circle cx="150" cy="150" r="80"/></clipPath>
+        <image href="copy_34D6970D-F176-4E30-8DCB-59692F3D1EDB.jpeg" x="70" y="70" width="160" height="160" preserveAspectRatio="xMidYMid slice" clip-path="url(#pc)"/>
       </svg>
     </div>
   </section>
@@ -186,8 +209,16 @@ footer em{color:var(--g);font-style:normal}
       <div class="items">
         <a class="item live" href="https://bapxai.com/voidchis.html" target="_blank" rel="noopener noreferrer">
           <div class="t"><strong>PermaMind AI: Voidchis</strong><span class="pill">Live</span></div><p>Autonomous adaptive engine running at bapxai.com.</p></a>
-        <a class="item live" href="https://www.thermomites.com" target="_blank" rel="noopener noreferrer">
-          <div class="t"><strong>ThermoScanner</strong><span class="pill">Live</span></div><p>Dynamic scanning and market telemetry at thermomites.com.</p></a>
+
+        <!-- ThermoScanner with new image -->
+        <a class="item live thumb-project" href="https://www.thermomites.com" target="_blank" rel="noopener noreferrer">
+          <img class="thumb" src="copy_EBF84FE5-8365-42B6-A84A-462AB6F2F2EB.jpeg" alt="ThermoScanner interface preview" loading="lazy" decoding="async">
+          <div>
+            <div class="t"><strong>ThermoScanner</strong><span class="pill">Live</span></div>
+            <p>Dynamic scanning and market telemetry at thermomites.com.</p>
+          </div>
+        </a>
+
         <a class="item book" href="https://makingaiagents101.com/" target="_blank" rel="noopener noreferrer">
           <div class="cover"><span>Making AI Agents</span><i></i><em>101</em><img src="IMG_0490.jpeg" alt="Making AI Agents 101 book cover" loading="lazy" onerror="this.remove()"></div>
           <div><div class="t"><strong>Making AI Agents 101</strong><span class="pill">$6.99</span></div>
@@ -208,10 +239,22 @@ footer em{color:var(--g);font-style:normal}
       </div>
     </section>
 
+    <!-- ABOUT ME with 4242377F-EF3E-4B33-916C-07456B94A824.png -->
     <section class="card w7 about" id="about">
       <h2><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>About me</h2>
-      <p class="sub">AI systems architect, founder, author.</p>
-      <p>I’m an independent AI systems developer and the founder of PermaMind AI Research. I design persistent Python architectures, real-time telemetry (ThermoScanner) and custom operational dashboards, and ship reliable software backed by 30+ published research preprints.</p>
+      <div class="about-grid">
+        <img class="about-portrait" src="4242377F-EF3E-4B33-916C-07456B94A824.png" alt="Nile Green portrait" loading="lazy" decoding="async">
+        <div>
+          <span class="about-badge">Founder · Architect · Author</span>
+          <p class="sub" style="margin:0 0 10px">AI systems architect, founder, author.</p>
+          <p>I’m an independent AI systems developer and the founder of PermaMind AI Research. I design persistent Python architectures, real-time telemetry (ThermoScanner) and custom operational dashboards, and ship reliable software backed by 30+ published research preprints.</p>
+        </div>
+      </div>
+      <div class="about-stats">
+        <div><b>2</b><span>Live Systems</span></div>
+        <div><b>30+</b><span>Preprints</span></div>
+        <div><b>Python</b><span>Core Stack</span></div>
+      </div>
       <div class="row" style="margin-top:6px">
         <a class="btn blue" href="https://github.com/nile-green-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="btn blue" href="https://www.linkedin.com/in/the-nile-green" target="_blank" rel="noopener noreferrer">LinkedIn</a>
