@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>nilegreen.dev – Nile Green, AI Systems Architect</title>
-<meta name="claude:search" content="Personal portfolio of Nile Green, an AI systems architect and founder of PermaMind AI Research. Browse live projects, published research papers, an e-book on building AI agents in Python, and contact details. Dark technical grid look with a light mode toggle.">
-<meta name="description" content="Portfolio of Nile Green, AI Systems Architect and founder of PermaMind AI Research. Stateful Python cognitive engines, live production web tools, and operational dashboards.">
+<title>Nile Green – $250 LLM Token &amp; Cost Audit</title>
+<meta name="claude:search" content="Site of Nile Green, independent AI systems researcher and engineer. Offers a flat-rate LLM token and API cost audit with scope rules and checkout, followed by projects, research papers, an e-book and contact details. Dark technical grid look with a light mode toggle.">
+<meta name="description" content="Flat-rate $250 LLM token and API cost audit by Nile Green. Written report within 48 hours of receiving your files, no production keys, no calls.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -146,9 +146,19 @@ footer em{color:var(--g);font-style:normal}
 #term label b{color:var(--g)}
 #term input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit}
 
+.lede strong{color:var(--ink)}
+.offer{background:#0c1824;border:1px solid #3ddc97;border-radius:18px;padding:28px;margin-bottom:32px;--ink:#fff;--body:#d3e2ee;--muted:#9db2c0;--edge:rgba(140,215,215,.2);--g:#3ddc97;--on:#050b12;--card:#0c1824;color:var(--body)}
+.offer h2{margin:0 0 16px;font:700 34px/1.05 "Saira Condensed",sans-serif;color:var(--ink)}
+.offer h3{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.offer .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.offer ul{margin:0;padding-left:18px}.offer li{margin-bottom:6px}
+.offer .later{margin:20px 0 0;font-size:14px;color:var(--muted)}
+
 @media (max-width:900px){
+  .offer .cols{grid-template-columns:1fr}
+  .offer{padding:22px}
   .hero{grid-template-columns:1fr;padding:44px 0 36px;gap:28px}
-  .orb{order:-1;width:170px;margin:0}
+  .orb{width:170px;margin:0}
   .stats{grid-template-columns:repeat(2,1fr)}
   .card{width:auto;margin-left:46px!important;padding:22px}
   .thumb-project{grid-template-columns:72px 1fr;gap:12px}
@@ -156,6 +166,7 @@ footer em{color:var(--g);font-style:normal}
   #about .about-grid{grid-template-columns:1fr}
   #about .about-portrait{width:120px;height:120px}
 }
+@media (max-width:720px){#hud{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t)})()</script>
@@ -166,7 +177,7 @@ footer em{color:var(--g);font-style:normal}
     <a class="brand" href="#top">nilegreen.dev</a>
     <span class="badge mono" id="badge">lattice online</span>
     <nav aria-label="Sections">
-      <a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#about">About</a><a href="#support">Support</a><a href="#contact">Contact</a>
+      <a href="#audit">Audit</a><a href="#projects">Projects</a><a href="#papers">Papers</a><a href="#about">About</a><a href="#support">Support</a><a href="#contact">Contact</a>
       <button id="theme" type="button">Switch theme</button>
     </nav>
   </div>
@@ -176,11 +187,11 @@ footer em{color:var(--g);font-style:normal}
   <section class="hero">
     <div>
       <h1>Nile<span>Green</span></h1>
-      <p class="role mono" id="role">AI Systems Architect and Founder</p>
-      <p class="lede">I build stateful Python cognitive engines and production web tools, and publish the research behind them.</p>
+      <p class="role mono" id="role">Independent AI Systems Researcher &amp; Engineer</p>
+      <p class="lede"><strong>Flat-rate $250 LLM token and API cost audit.</strong> Delivered within 48 hours of receiving your files. No production keys, no calls.</p>
       <div class="row">
-        <a class="btn main" href="#projects">See live projects</a>
-        <a class="btn" href="mailto:nile@nilegreen.dev">Get in touch</a>
+        <a class="btn main" href="https://buy.stripe.com/bJe7sLb9253g7UDfrF2wU0O" target="_blank" rel="noopener noreferrer">Book $250 token audit</a>
+        <a class="btn" href="#audit">Scope and intake rules</a>
       </div>
     </div>
     <div class="orb" id="orb" role="img" aria-label="Nile Green portrait inside orbiting rings">
@@ -195,6 +206,25 @@ footer em{color:var(--g);font-style:normal}
     </div>
   </section>
 
+  <section class="offer" id="audit" aria-labelledby="audit-h">
+    <h2 id="audit-h">LLM Token &amp; Cost Audit, $250 flat</h2>
+    <div class="cols">
+      <div><h3>What you get</h3><ul>
+        <li>Line-by-line token leak report</li>
+        <li>Separate math for input, cached, uncached and output tokens</li>
+        <li>Final cost optimization scorecard</li>
+        <li>Suggested prompt and routing diffs</li></ul></div>
+      <div><h3>Read-only intake rules</h3><ul>
+        <li>I review only what you send me</li>
+        <li>Do not send production API keys, passwords or personal data</li>
+        <li>I make no live edits to your production systems</li>
+        <li>Everything is handled in writing</li></ul></div>
+    </div>
+    <p class="later" style="color:var(--body);font-size:16px;overflow-wrap:anywhere"><strong>What to send:</strong> After checkout, email usage exports, sample prompts, and routing code (with API keys, secrets, and personal data removed) to <a href="mailto:nile@nilegreen.dev">nile@nilegreen.dev</a>.<br><strong>Timing:</strong> Delivered within 48 hours of receiving your files.</p>
+    <div class="row"><a class="btn main" href="https://buy.stripe.com/bJe7sLb9253g7UDfrF2wU0O" target="_blank" rel="noopener noreferrer">Book $250 token audit</a><a class="btn" href="mailto:nile@nilegreen.dev?subject=Token%20audit%20question">Ask a question by email</a><a class="btn" href="sample-report.pdf" target="_blank" rel="noopener">Preview a sample report (illustrative)</a></div>
+    <p class="later">Coming later: AI agent architecture review and Python AI system review.</p>
+  </section>
+
   <div class="stats">
     <div><b>2</b><span>Live production systems</span></div>
     <div><b>30+</b><span>Research preprints</span></div>
@@ -204,7 +234,7 @@ footer em{color:var(--g);font-style:normal}
 
   <div class="grid" id="grid"><svg id="spine" aria-hidden="true"></svg>
     <section class="card w7" id="projects">
-      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Active projects</h2>
+      <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Selected systems</h2>
       <p class="sub">Engineering and R&amp;D that is running right now.</p>
       <div class="items">
         <a class="item live" href="https://bapxai.com/voidchis.html" target="_blank" rel="noopener noreferrer">
@@ -237,6 +267,7 @@ footer em{color:var(--g);font-style:normal}
         <a class="item" href="https://zenodo.org/search?q=Thermodynamic%20Cognition%20Index" target="_blank" rel="noopener noreferrer">
           <div class="t"><strong>Thermodynamic Cognition Index (TCI)</strong></div><small>Framework, pre-print</small></a>
       </div>
+      <div class="row"><a class="btn blue" href="https://orcid.org/0009-0007-3629-6404" target="_blank" rel="noopener noreferrer">ORCID 0009-0007-3629-6404</a><a class="btn blue" href="https://bapxai.com" target="_blank" rel="noopener noreferrer">bapxai.com</a></div>
     </section>
 
     <!-- ABOUT ME with 4242377F-EF3E-4B33-916C-07456B94A824.png -->
@@ -275,8 +306,8 @@ footer em{color:var(--g);font-style:normal}
     <section class="card w12" id="contact">
       <div class="contact">
         <div>
-          <h2>Services and contact</h2>
-          <p class="sub" style="margin-bottom:0">Systems architecture, consulting and custom AI or state engine builds. Let’s collaborate or talk about hiring.</p>
+          <h2>Contact</h2>
+          <p class="sub" style="margin-bottom:0">Systems architecture, consulting and custom AI or state engine builds. Let’s collaborate or talk about hiring. Written first: email me the details.</p>
         </div>
         <a class="mail" href="mailto:nile@nilegreen.dev">nile@nilegreen.dev<span class="cur" aria-hidden="true"></span></a>
       </div>
