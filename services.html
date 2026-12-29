@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services – Nile Green, PermaMind AI</title>
+<meta name="description" content="LLM token and cost audits, AI agent architecture consulting, and PermaMind Enterprise pilots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6f8;--card:#ffffff;--ink:#0b1520;--body:#33465a;--muted:#5b6c7c;--edge:rgba(11,21,32,.13);--grid:rgba(11,21,32,.05);
+  --g:#0b8a58;--b:#2477b5;--c:#0b848f;--a:#a86d0a;--hdr:rgba(242,246,248,.88);--on:#ffffff;color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060d14;--card:#0c1824;--ink:#ffffff;--body:#d3e2ee;--muted:#9db2c0;--edge:rgba(140,215,215,.2);--grid:rgba(120,190,200,.07);
+  --g:#3ddc97;--b:#5aa9e6;--c:#4fe3e3;--a:#f0b341;--hdr:rgba(6,13,20,.88);--on:#050b12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#060d14;--card:#0c1824;--ink:#ffffff;--body:#d3e2ee;--muted:#9db2c0;--edge:rgba(140,215,215,.2);--grid:rgba(120,190,200,.07);
+  --g:#3ddc97;--b:#5aa9e6;--c:#4fe3e3;--a:#f0b341;--hdr:rgba(6,13,20,.88);--on:#050b12;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px)}
+body{margin:0;background-color:var(--bg);color:var(--body);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:hidden;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px}
+a{color:var(--g)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);backdrop-filter:blur(10px);z-index:19}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
+.bar{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font:700 24px/1 "Saira Condensed",sans-serif;color:var(--ink);text-decoration:none}
+.badge{font-size:12px;color:var(--g);background:color-mix(in srgb,var(--g) 12%,transparent);border:1px solid color-mix(in srgb,var(--g) 45%,transparent);border-radius:99px;padding:3px 10px;cursor:pointer;user-select:none}
+.badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:7px;box-shadow:0 0 8px var(--g)}
+nav{margin-left:auto;display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a,nav button{font:500 15px "Hanken Grotesk",sans-serif;color:var(--muted);text-decoration:none;background:none;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+nav a:hover,nav button:hover{color:var(--ink);background:color-mix(in srgb,var(--g) 10%,transparent)}
+@media (max-width:720px){nav{margin-left:0;width:100%}}
+
+main{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding:72px 0 56px}
+.hero h1{margin:0;font:700 clamp(56px,10vw,112px)/.9 "Saira Condensed",sans-serif;color:var(--ink);letter-spacing:-.01em}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--g),var(--c) 55%,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin:18px 0 0;font-size:13px;color:var(--g);min-height:20px}
+.lede{margin:14px 0 0;font-size:19px;max-width:30em;color:var(--body)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;border:1px solid var(--edge);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--card);transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--g);box-shadow:0 8px 24px color-mix(in srgb,var(--g) 25%,transparent)}
+.btn.main{background:var(--g);border-color:var(--g);color:var(--on)}
+.btn.gold:hover{border-color:var(--a);box-shadow:0 8px 24px color-mix(in srgb,var(--a) 28%,transparent)}
+.btn.blue:hover{border-color:var(--b);box-shadow:0 8px 24px color-mix(in srgb,var(--b) 28%,transparent)}
+
+.orb{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.orb svg{width:100%;height:100%;overflow:visible}
+.orb .r{fill:none;stroke:var(--g);stroke-opacity:.35}
+.orb .spin{transform-origin:150px 150px;animation:spin 24s linear infinite}
+.orb .spin.rev{animation-duration:38s;animation-direction:reverse}
+.orb .core{fill:var(--card);stroke:var(--g);stroke-width:2;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--g) 60%,transparent))}
+.orb text{font:700 74px "Saira Condensed",sans-serif;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orb.pulse .core{animation:pl .5s ease 2}
+@keyframes pl{50%{stroke-width:6}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--edge);border:1px solid var(--edge);border-radius:14px;overflow:hidden;margin-bottom:56px}
+.stats div{background:var(--card);padding:18px 20px}
+.stats b{display:block;font:700 30px/1 "Saira Condensed",sans-serif;color:var(--ink)}
+.stats span{font-size:13px;color:var(--muted)}
+
+.grid{position:relative;padding-top:56px}
+#spine{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.sp-bg{fill:none;stroke:var(--edge);stroke-width:8;stroke-linecap:round}
+.sp-in{fill:none;stroke:var(--g);stroke-opacity:.25;stroke-width:2}
+.sp-flow{fill:none;stroke:var(--c);stroke-opacity:.6;stroke-width:3;stroke-linecap:round;stroke-dasharray:4 90;animation:flow 5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-940}}
+.sp-lit{fill:none;stroke:var(--g);stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--g))}
+.sp-cn{stroke:var(--edge);stroke-width:2;transition:stroke .4s}.sp-cn.on{stroke:var(--g)}
+.sp-pl{fill:var(--g)}
+.sp-ring{fill:var(--bg);stroke:var(--muted);stroke-width:2.5;transition:fill .4s,stroke .4s}
+.sp-ring.on{stroke:var(--g);fill:var(--g);filter:drop-shadow(0 0 8px var(--g))}
+.sp-head{fill:var(--ink);filter:drop-shadow(0 0 10px var(--g))}
+#hud{position:fixed;left:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;font:12px "IBM Plex Mono",monospace;color:var(--body);background:var(--card);border:1px solid var(--edge);border-radius:8px;padding:6px 10px}
+#hud b{color:var(--g);font-weight:500}
+.card{width:calc(50% - 52px);margin:0 0 64px;opacity:.5;background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:26px;position:relative;overflow:hidden;--ac:var(--g);transition:border-color .4s,box-shadow .4s,opacity .5s}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac)}
+.card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 22%,transparent),transparent 70%);pointer-events:none}
+.card:hover{border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 18px 50px color-mix(in srgb,var(--ac) 14%,transparent)}
+.card:nth-of-type(even){margin-left:auto}.card.on{opacity:1;border-color:color-mix(in srgb,var(--ac) 60%,transparent);box-shadow:0 18px 50px color-mix(in srgb,var(--ac) 16%,transparent)}
+#support{--ac:var(--a)}#papers{--ac:var(--c)}#about{--ac:var(--b)}
+.card h2{margin:0;font:700 32px/1.05 "Saira Condensed",sans-serif;color:var(--ink);display:flex;align-items:center;gap:12px}
+.card h2 svg{width:26px;height:26px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sub{margin:6px 0 18px;color:var(--muted);font-size:15px}
+.items{display:grid;gap:12px}
+.item{display:block;text-decoration:none;color:inherit;border:1px solid var(--edge);border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--bg) 55%,var(--card));transition:border-color .2s,transform .2s}
+a.item:hover{border-color:var(--ac);transform:translateX(3px)}
+.item .t{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.item strong{font:700 21px/1.15 "Saira Condensed",sans-serif;color:var(--ink)}
+.item p{margin:5px 0 0;font-size:14.5px;color:var(--body)}
+.item small{display:block;margin-top:6px;font:12px "IBM Plex Mono",monospace;color:var(--ac)}
+.pill{flex:none;font:500 11.5px "IBM Plex Mono",monospace;padding:2px 9px;border-radius:99px;border:1px solid var(--ac);color:var(--ac);white-space:nowrap}
+.live .pill::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g);margin-right:6px;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- PROJECT WITH THUMBNAIL (THERMOSCANNER) ---------- */
+.thumb-project{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center}
+.thumb-project .thumb{width:92px;height:92px;object-fit:cover;border-radius:10px;border:1px solid color-mix(in srgb,var(--g) 50%,var(--edge));box-shadow:0 6px 18px rgba(0,0,0,.25);display:block;background:#0a1420}
+.thumb-project .t{flex-direction:column;align-items:flex-start;gap:6px}
+
+.book{display:grid;grid-template-columns:76px 1fr;gap:16px;align-items:center;--ac:var(--a)}
+.cover{position:relative;width:76px;aspect-ratio:3/4;border-radius:6px;padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#1b2a3a,#0a1420 70%);border:1px solid #f0b341;box-shadow:0 8px 20px rgba(0,0,0,.35);color:#f0b341;font:700 15px/1 "Saira Condensed",sans-serif;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:5px}.cover i{display:block;height:3px;background:#f0b341;border-radius:2px;width:60%}
+.cover em{font:500 8px "IBM Plex Mono",monospace;font-style:normal;color:#d3e2ee}
+
+/* ---------- ABOUT ME WITH PROFILE IMAGE ---------- */
+#about{isolation:isolate}
+#about .about-grid{display:grid;grid-template-columns:140px 1fr;gap:18px;align-items:start}
+#about .about-portrait{width:140px;height:140px;object-fit:cover;object-position:center 20%;border-radius:14px;border:2px solid color-mix(in srgb,var(--b) 65%,var(--edge));box-shadow:0 10px 28px color-mix(in srgb,var(--b) 25%,transparent);display:block;background:#0a1420}
+#about .about-badge{display:inline-block;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--b);border:1px solid color-mix(in srgb,var(--b) 45%,transparent);background:color-mix(in srgb,var(--b) 12%,transparent);border-radius:99px;padding:2px 9px;margin-bottom:8px}
+#about .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 16px}
+#about .about-stats div{border:1px solid var(--edge);border-radius:10px;padding:8px 10px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+#about .about-stats b{display:block;font:700 20px/1 "Saira Condensed",sans-serif;color:var(--ink)}
+#about .about-stats span{display:block;margin-top:2px;font:10px "IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase}
+
+.about p{margin:0 0 14px;font-size:16px}
+.charge{height:8px;border-radius:99px;background:var(--edge);overflow:hidden;margin:6px 0 18px}
+.charge i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g),var(--a));animation:ch 3.6s ease-in-out infinite alternate}
+@keyframes ch{from{width:32%}to{width:78%}}
+.mail{font:500 clamp(20px,3.4vw,34px) "IBM Plex Mono",monospace;color:var(--ink);text-decoration:none;word-break:break-all}
+.mail:hover{color:var(--g)}
+.cur{display:inline-block;width:.5em;height:1em;background:var(--g);margin-left:4px;vertical-align:-.12em;animation:blk 1s steps(1) infinite}
+@keyframes blk{50%{opacity:0}}
+.contact{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+
+footer{border-top:1px solid var(--edge);padding:20px;text-align:center;font-size:13px;color:var(--muted)}
+footer em{color:var(--g);font-style:normal}
+
+#toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);padding:16px 26px;border:2px solid var(--g);border-radius:12px;background:var(--card);color:var(--ink);font:600 15px "IBM Plex Mono",monospace;letter-spacing:.1em;text-align:center;z-index:60;opacity:0;pointer-events:none;box-shadow:0 0 50px color-mix(in srgb,var(--g) 45%,transparent);transition:opacity .3s,transform .3s}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast small{display:block;margin-top:6px;font-size:11px;color:var(--g);font-weight:500}
+#term{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100vw - 32px));background:var(--card);border:1px solid var(--g);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45);z-index:50;font:13px "IBM Plex Mono",monospace;overflow:hidden;transform:translate(-50%,150%);visibility:hidden;transition:transform .4s cubic-bezier(.3,.7,.2,1),visibility .4s}
+#term.open{transform:translate(-50%,0);visibility:visible}
+#term .hd{display:flex;justify-content:space-between;padding:8px 14px;background:var(--g);color:var(--on);font-weight:600;font-size:12px}
+#term .hd button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+#termOut{padding:10px 14px;max-height:190px;overflow-y:auto;line-height:1.6;color:var(--body)}
+#termOut .g{color:var(--g)}#termOut .c{color:var(--c)}
+#term label{display:flex;gap:8px;padding:9px 14px;border-top:1px solid var(--edge)}
+#term label b{color:var(--g)}
+#term input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit}
+
+.lede strong{color:var(--ink)}
+.offer{background:#0c1824;border:1px solid #3ddc97;border-radius:18px;padding:28px;margin-bottom:32px;--ink:#fff;--body:#d3e2ee;--muted:#9db2c0;--edge:rgba(140,215,215,.2);--g:#3ddc97;--on:#050b12;--card:#0c1824;color:var(--body)}
+.offer h2{margin:0 0 16px;font:700 34px/1.05 "Saira Condensed",sans-serif;color:var(--ink)}
+.offer h3{margin:0 0 8px;font-size:17px;color:var(--ink)}
+.offer .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.offer ul{margin:0;padding-left:18px}.offer li{margin-bottom:6px}
+.offer .later{margin:20px 0 0;font-size:14px;color:var(--muted)}
+
+@media (max-width:900px){
+  .offer .cols{grid-template-columns:1fr}
+  .offer{padding:22px}
+  .hero{grid-template-columns:1fr;padding:44px 0 36px;gap:28px}
+  .orb{width:170px;margin:0}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .card{width:auto;margin-left:46px!important;padding:22px}
+  .thumb-project{grid-template-columns:72px 1fr;gap:12px}
+  .thumb-project .thumb{width:72px;height:72px}
+  #about .about-grid{grid-template-columns:1fr}
+  #about .about-portrait{width:120px;height:120px}
+}
+@media (max-width:720px){#hud{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.top{padding:56px 0 32px}.top h1{margin:0;font:700 clamp(44px,8vw,84px)/.95 "Saira Condensed",sans-serif;color:var(--ink)}
+.top p{font-size:19px;max-width:34em;margin:16px 0 0}
+.svc{display:grid;grid-template-columns:240px 1fr;gap:32px;padding:36px 0;border-top:3px solid var(--ac)}
+.svc h2{margin:0;font:700 32px/1.05 "Saira Condensed",sans-serif;color:var(--ink)}
+.price{margin:10px 0 0;font:700 44px/1 "Saira Condensed",sans-serif;color:var(--ac)}
+.svc p.d{margin:0 0 14px;max-width:38em}.svc ul{margin:0;padding-left:18px}.svc li{margin-bottom:6px}
+@media (max-width:720px){.svc{grid-template-columns:1fr;gap:16px}}
+</style>
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t)})()</script>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="index.html">nilegreen.dev</a>
+  <nav aria-label="Sections"><a href="services.html" aria-current="page" style="color:var(--ink)">Services</a><a href="index.html#projects">Projects</a><a href="index.html#papers">Papers</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><button id="theme" type="button">Switch theme</button></nav>
+</div></header>
+<main>
+  <div class="top"><h1>Services</h1><p>Persistent AI systems and engineering from PermaMind AI. Start with a fixed-price audit, bring me a project, or pilot PermaMind. Written first, so email is all it takes.</p></div>
+  <section class="svc" id="audit" style="--ac:var(--g)">
+    <div><h2>LLM Token &amp; Cost Audit</h2><p class="price">$250 fixed</p></div>
+    <div><p class="d">Find where your LLM spend is leaking. You send usage exports, sample prompts and routing code, and get a written report within 48 hours of my receiving them.</p><ul><li>Line-by-line token leak report</li><li>Separate math for input, cached, uncached and output tokens</li><li>Cost optimization scorecard with suggested prompt and routing diffs</li><li>Read-only: no production keys, no calls, no live edits</li></ul><div class="row"><a class="btn main" href="https://buy.stripe.com/bJe7sLb9253g7UDfrF2wU0O" target="_blank" rel="noopener noreferrer">Book $250 token audit</a><a class="btn" href="sample-report.pdf" target="_blank" rel="noopener">Preview a sample report (illustrative)</a><a class="btn" href="index.html#audit">Intake rules</a></div></div>
+  </section>
+  <section class="svc" id="consulting" style="--ac:var(--b)">
+    <div><h2>AI Systems &amp; Agent Architecture Consulting</h2><p class="price">Custom quote</p></div>
+    <div><p class="d">Design and engineering help for agents that need to keep state and hold up over time. Scoped and priced per project.</p><ul><li>Agent architecture and design review</li><li>Persistent memory and state engines in Python</li><li>Telemetry and operational dashboards</li><li>Custom AI system builds</li></ul><div class="row"><a class="btn main" href="mailto:nile@nilegreen.dev?subject=Consulting%20project">Email your project details</a></div></div>
+  </section>
+  <section class="svc" id="enterprise" style="--ac:var(--c)">
+    <div><h2>PermaMind Enterprise</h2><p class="price">Paid pilot</p></div>
+    <div><p class="d">Put PermaMind’s persistent agent work to use inside your own product or workflow, starting with a defined pilot.</p><ul><li>A pilot with agreed scope, price and success criteria</li><li>Custom integration with your systems</li><li>Licensing discussed if the pilot proves out</li></ul><div class="row"><a class="btn main" href="mailto:nile@nilegreen.dev?subject=PermaMind%20Enterprise%20pilot">Ask about a pilot</a><a class="btn" href="https://bapxai.com/voidchis.html" target="_blank" rel="noopener noreferrer">See Voidchis running</a></div></div>
+  </section>
+</main>
+<footer class="mono"><a href="mailto:nile@nilegreen.dev">nile@nilegreen.dev</a></footer>
+<script>
+document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=c==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}});
+</script>
+</body>
+</html>
