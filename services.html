@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Services – Nile Green, PermaMind AI</title>
+<title>LLM Token &amp; Cost Audit – Nile Green, PermaMind AI</title>
 <meta name="description" content="LLM token and cost audits, AI agent architecture consulting, and PermaMind Enterprise pilots.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,6 +175,13 @@ footer em{color:var(--g);font-style:normal}
 .price{margin:10px 0 0;font:700 44px/1 "Saira Condensed",sans-serif;color:var(--ac)}
 .svc p.d{margin:0 0 14px;max-width:38em}.svc ul{margin:0;padding-left:18px}.svc li{margin-bottom:6px}
 @media (max-width:720px){.svc{grid-template-columns:1fr;gap:16px}}
+.audit{border-top:3px solid var(--g);padding:8px 0 48px}
+.audit h2{margin:32px 0 14px;font:700 34px/1.05 "Saira Condensed",sans-serif;color:var(--ink)}
+.audit li{margin-bottom:10px;max-width:40em}.audit li b{color:var(--ink)}
+.leaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.leaks div{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:18px}
+.leaks h3{margin:0 0 6px;color:var(--ink);font-size:18px}.leaks p{margin:0}
+.other{margin:24px 0 0;font:700 24px "Saira Condensed",sans-serif;color:var(--muted)}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t)})()</script>
 </head>
@@ -184,11 +191,31 @@ footer em{color:var(--g);font-style:normal}
   <nav aria-label="Sections"><a href="services.html" aria-current="page" style="color:var(--ink)">Services</a><a href="index.html#projects">Projects</a><a href="index.html#papers">Papers</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><button id="theme" type="button">Switch theme</button></nav>
 </div></header>
 <main>
-  <div class="top"><h1>Services</h1><p>Persistent AI systems and engineering from PermaMind AI. Start with a fixed-price audit, bring me a project, or pilot PermaMind. Written first, so email is all it takes.</p></div>
-  <section class="svc" id="audit" style="--ac:var(--g)">
-    <div><h2>LLM Token &amp; Cost Audit</h2><p class="price">$250 fixed</p></div>
-    <div><p class="d">Find where your LLM spend is leaking. You send usage exports, sample prompts and routing code, and get a written report within 48 hours of my receiving them.</p><ul><li>Line-by-line token leak report</li><li>Separate math for input, cached, uncached and output tokens</li><li>Cost optimization scorecard with suggested prompt and routing diffs</li><li>Read-only: no production keys, no calls, no live edits</li></ul><p class="d" style="margin-top:14px;overflow-wrap:anywhere"><strong>What to send:</strong> after checkout, email usage exports, sample prompts and routing code to <a href="mailto:nile@nilegreen.dev">nile@nilegreen.dev</a>. Remove API keys, secrets, passwords and personal data first. I review only what you send.</p><div class="row"><a class="btn main" href="https://buy.stripe.com/bJe7sLb9253g7UDfrF2wU0O" target="_blank" rel="noopener noreferrer">Book $250 token audit</a><a class="btn" href="sample-report.pdf" target="_blank" rel="noopener">Preview a sample report (illustrative)</a><a class="btn" href="mailto:nile@nilegreen.dev?subject=Token%20audit%20question">Ask a question by email</a></div></div>
+  <div class="top"><h1>Your LLM bill is more than reasoning</h1><p>Retries, resent history and background calls can hide inside one invoice. The $250 audit shows where your spend goes, in a written report within 48 hours of receiving your files.</p><div class="row"><a class="btn main" href="https://buy.stripe.com/bJe7sLb9253g7UDfrF2wU0O" target="_blank" rel="noopener noreferrer">Book $250 token audit</a><a class="btn" href="#audit">See what gets checked</a></div></div>
+  <section class="audit" id="audit">
+    <h2>Where the money leaks</h2>
+    <div class="leaks">
+      <div><h3>Retries and timeouts</h3><p>A retry loop can cost you before any useful reasoning happens.</p></div>
+      <div><h3>Full-history resends</h3><p>Sending the whole conversation every turn multiplies input cost.</p></div>
+      <div><h3>Background calls</h3><p>Heartbeats and polling get billed alongside the work your users see.</p></div>
+    </div>
+    <h2>What the audit checks</h2>
+    <p>As far as your logs and code allow:</p>
+    <ul>
+      <li><b>A baseline first,</b> so any later savings claim can be checked.</li>
+      <li><b>Spend by call type:</b> reasoning, retries and background work.</li>
+      <li><b>Input, cached, uncached and output tokens,</b> each with its own math.</li>
+      <li><b>Cost per successful task,</b> because a cheaper model may not stay cheaper once failures count.</li>
+      <li><b>Guardrails:</b> budget caps per workflow, checkpoints and protection against sending or charging twice.</li>
+      <li><b>Useful work:</b> which calls changed something, and whether skipping calls drops work you needed.</li>
+    </ul>
+    <h2>What you get</h2>
+    <ul><li>Line-by-line token leak report</li><li>Cost scorecard with suggested prompt and routing diffs</li><li>Read-only: no production keys, no calls, no live edits</li></ul>
+    <p>Best done before the bill gets big, while retries and background calls are still easy to change.</p>
+    <p class="price">$250 fixed</p>
+    <div class="row"><a class="btn main" href="https://buy.stripe.com/bJe7sLb9253g7UDfrF2wU0O" target="_blank" rel="noopener noreferrer">Book $250 token audit</a><a class="btn" href="sample-report.pdf" target="_blank" rel="noopener">Preview a sample report (illustrative)</a><a class="btn" href="index.html#audit">Intake rules</a></div>
   </section>
+  <p class="other">Other work</p>
   <section class="svc" id="consulting" style="--ac:var(--b)">
     <div><h2>AI Systems &amp; Agent Architecture Consulting</h2><p class="price">Custom quote</p></div>
     <div><p class="d">Design and engineering help for agents that need to keep state and hold up over time. Scoped and priced per project.</p><ul><li>Agent architecture and design review</li><li>Persistent memory and state engines in Python</li><li>Telemetry and operational dashboards</li><li>Custom AI system builds</li></ul><div class="row"><a class="btn main" href="mailto:nile@nilegreen.dev?subject=Consulting%20project">Email your project details</a></div></div>
