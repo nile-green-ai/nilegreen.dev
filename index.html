@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nile Green – AI Systems Researcher &amp; Engineer</title>
-<meta name="claude:search" content="Site of Nile Green, independent AI systems researcher and engineer. Shows projects, research papers, an e-book and contact details, with a link to a services page. Dark technical grid look with a light mode toggle.">
+<meta name="claude:search" content="Site of Nile Green, independent AI systems researcher and engineer. Shows projects, research papers, an e-book and contact details, with a link to a services page. Light blue blueprint grid look with a navy mode toggle.">
 <meta name="description" content="Nile Green, independent AI systems researcher and engineer: projects, research and services.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Saira+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f2f6f8;--card:#ffffff;--ink:#0b1520;--body:#33465a;--muted:#5b6c7c;--edge:rgba(11,21,32,.13);--grid:rgba(11,21,32,.05);
   --g:#0b8a58;--b:#2477b5;--c:#0b848f;--a:#a86d0a;--hdr:rgba(242,246,248,.88);--on:#ffffff;color-scheme:light;
@@ -168,6 +168,22 @@ footer em{color:var(--g);font-style:normal}
 }
 @media (max-width:720px){#hud{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- E-BOOK BLUEPRINT THEME (lighter) ---------- */
+:root,:root:not([data-theme="light"]){--bg:#e6f0ff;--card:#ffffff;--ink:#132552;--body:#2c3f6b;--muted:#53658e;--edge:rgba(19,37,82,.18);--grid:rgba(43,108,214,.13);--g:#1757c2;--b:#1757c2;--c:#08718f;--a:#8a5c00;--hdr:rgba(230,240,255,.9);--on:#ffffff;color-scheme:light}
+:root[data-theme="dark"]{--bg:#213f86;--card:#2a4b97;--ink:#ffffff;--body:#e4ecff;--muted:#bfcef2;--edge:rgba(255,255,255,.22);--grid:rgba(255,255,255,.09);--g:#7fe0fa;--b:#a8d4ff;--c:#7fe0fa;--a:#f9d74b;--hdr:rgba(33,63,134,.92);--on:#132552;color-scheme:dark}
+body{font-family:"Archivo",system-ui,sans-serif;background-size:48px 48px}
+.brand,.hero h1,.stats b,.card h2,.item strong,#about .about-stats b,.offer h2,.offer h3,.orb text{font-family:"Archivo",system-ui,sans-serif;font-weight:900}
+nav a,nav button{font-family:"Archivo",system-ui,sans-serif}
+.hero h1{font-size:clamp(52px,8.5vw,92px);line-height:.95;letter-spacing:-.025em}
+.hero h1 span{background:none;color:var(--ink)}
+.card h2{font-size:28px} .item strong{font-size:18px} .stats b{font-size:26px}
+.btn,.card,.item,.stats,.offer,#term,#toast,#hud,.thumb-project .thumb,#about .about-portrait,#about .about-stats div{border-radius:0}
+.btn{border:2px solid #2bb3e0;padding:12px 20px;font-weight:700}
+.btn.main{background:#f9d74b;border-color:#f9d74b;color:#132552}
+.card{border-width:2px} .card::after{display:none}
+html .offer{--card:#ffffff;--ink:#132552;--body:#2c3f6b;--muted:#53658e;--edge:rgba(19,37,82,.18);--g:#1757c2;--on:#ffffff;background:#fff;border:2px solid #2bb3e0;color:var(--body)}
+html[data-theme="dark"] .offer{--card:#2a4b97;--ink:#fff;--body:#e4ecff;--muted:#bfcef2;--edge:rgba(255,255,255,.22);--g:#7fe0fa;--on:#132552;background:#2a4b97}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t)document.documentElement.setAttribute("data-theme",t)})()</script>
 </head>
@@ -309,7 +325,7 @@ footer em{color:var(--g);font-style:normal}
 <script>
 (function(){
   var rt=document.documentElement,$=function(i){return document.getElementById(i)};
-  function theme(){return rt.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+  function theme(){return rt.getAttribute("data-theme")||"light"}
   $("theme").addEventListener("click",function(){var n=theme()==="dark"?"light":"dark";rt.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}});
 
   var toast=$("toast"),tT;
